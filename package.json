@@ -1,0 +1,72 @@
+{
+    "name": "@postalsys/dav-client",
+    "version": "1.0.0",
+    "description": "A small WebDAV client for CalDAV and CardDAV, with server discovery for email accounts",
+    "type": "module",
+    "main": "./dist/cjs/index.js",
+    "types": "./dist/cjs/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/esm/index.js",
+            "require": "./dist/cjs/index.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "CHANGELOG.md",
+        "SECURITY.md",
+        "SECURITY.txt"
+    ],
+    "scripts": {
+        "build": "node scripts/build.js",
+        "typecheck": "node scripts/build.js --generate-only && tsc -p tsconfig.json",
+        "pretest": "npm run build",
+        "test": "node --import tsx --test $(find test -name '*.test.ts')",
+        "pretest:coverage": "npm run build",
+        "test:coverage": "c8 node --import tsx --test $(find test -name '*.test.ts')",
+        "pretest:cjs": "npm run build",
+        "test:cjs": "NODE_OPTIONS=--no-experimental-require-module node test/package/cjs-smoke.cjs",
+        "lint": "npm run typecheck && eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write \"**/*.{js,cjs,ts,json,md,yml,yaml}\"",
+        "format:check": "prettier --check \"**/*.{js,cjs,ts,json,md,yml,yaml}\"",
+        "prepare": "npm run build",
+        "update": "rm -rf node_modules package-lock.json && ncu -u && npm install"
+    },
+    "keywords": [
+        "caldav",
+        "carddav",
+        "webdav",
+        "calendar",
+        "contacts"
+    ],
+    "author": "Postal Systems OÜ",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/postalsys/dav-client.git"
+    },
+    "bugs": {
+        "url": "https://github.com/postalsys/dav-client/issues"
+    },
+    "homepage": "https://github.com/postalsys/dav-client",
+    "dependencies": {
+        "fast-xml-parser": "5.12.1",
+        "tldts": "7.6.4"
+    },
+    "devDependencies": {
+        "@types/node": "20.19.43",
+        "c8": "12.0.0",
+        "eslint": "10.16.0",
+        "eslint-config-prettier": "10.1.9",
+        "globals": "17.15.0",
+        "prettier": "3.10.1",
+        "tsx": "4.23.15",
+        "typescript": "6.0.3",
+        "typescript-eslint": "8.74.0"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    }
+}
