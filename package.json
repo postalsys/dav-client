@@ -53,18 +53,18 @@
     "homepage": "https://github.com/postalsys/dav-client",
     "dependencies": {
         "fast-xml-parser": "5.12.1",
-        "tldts": "7.6.4"
+        "tldts": "7.6.6"
     },
     "devDependencies": {
         "@types/node": "20.19.43",
         "c8": "12.0.0",
         "eslint": "10.16.0",
-        "eslint-config-prettier": "10.1.9",
+        "eslint-config-prettier": "10.2.0",
         "globals": "17.15.0",
-        "prettier": "3.10.1",
+        "prettier": "3.10.2",
         "tsx": "4.23.15",
         "typescript": "6.0.3",
-        "typescript-eslint": "8.74.0"
+        "typescript-eslint": "8.75.0"
     },
     "engines": {
         "node": ">=20.0.0"
