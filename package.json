@@ -1,6 +1,6 @@
 {
     "name": "@postalsys/dav-client",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "A small WebDAV client for CalDAV and CardDAV, with server discovery for email accounts",
     "type": "module",
     "main": "./dist/cjs/index.js",
