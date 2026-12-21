@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/postalsys/dav-client/compare/v1.0.3...v1.0.4) (2026-12-21)
+
+
+### Bug Fixes
+
+* update dependencies ([c909a49](https://github.com/postalsys/dav-client/commit/c909a49dc80409caea0a8ee3867bbb73f5bba9a9))
+
 ## [1.0.3](https://github.com/postalsys/dav-client/compare/v1.0.2...v1.0.3) (2026-12-19)
 
 
