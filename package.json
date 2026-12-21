@@ -53,7 +53,7 @@
     "homepage": "https://github.com/postalsys/dav-client",
     "dependencies": {
         "fast-xml-parser": "5.12.1",
-        "tldts": "7.6.9"
+        "tldts": "7.6.10"
     },
     "devDependencies": {
         "@types/node": "20.19.43",
