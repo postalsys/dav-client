@@ -13,7 +13,7 @@ Node.js 20 is the minimum (`engines.node`); `@types/node` stays on 20.x and `typ
 `.ncurc.cjs`.
 
 - `src/client.ts` - `DavClient`, `DavError` and the multistatus, href and XML helpers. Responses over
-  `MAX_RESPONSE` (32 MB) are refused.
+  `MAX_RESPONSE` (32 MB) are refused while they are read, so no more than that is held in memory.
 - `src/discovery.ts` - `discoverCandidates()`: the `KNOWN_PROVIDERS` table, then RFC 6764 SRV and TXT
   records, then `/.well-known`. The DNS resolver is injectable, so tests need no network.
 - `src/vtimezone.ts` - `buildVTimezone()`, built from the zone data in `Intl`.

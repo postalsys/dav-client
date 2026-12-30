@@ -212,6 +212,20 @@ export interface SyncResult {
     reset: boolean;
 }
 
+/** Reads a decoded response body. Leaving the loop cancels what is still on its way */
+async function readCapped(res: Response, limit: number): Promise<Buffer> {
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    for await (const chunk of res.body ?? []) {
+        size += chunk.byteLength;
+        if (size > limit) {
+            throw new DavError('The DAV server answered with more data than accepted', 502, 'DavResponseTooLarge');
+        }
+        chunks.push(chunk);
+    }
+    return Buffer.concat(chunks, size);
+}
+
 export class DavClient {
     baseUrl: string;
     private fetchImpl: FetchFunction;
@@ -264,10 +278,7 @@ export class DavClient {
             headers['Content-Type'] = 'application/xml; charset=utf-8';
         }
         const res = await this.fetchImpl(url, { method, headers, body: opts.body });
-        const buffer = Buffer.from(await res.arrayBuffer());
-        if (buffer.length > MAX_RESPONSE) {
-            throw new DavError('The DAV server answered with more data than accepted', 502, 'DavResponseTooLarge');
-        }
+        const buffer = await readCapped(res, MAX_RESPONSE);
         const out: DavResponse = { status: res.status, headers: res.headers, body: opts.binary ? buffer : buffer.toString('utf-8'), url: res.url || url };
         if (!opts.allowStatus || !opts.allowStatus.includes(res.status)) {
             if (res.status >= 300) {

@@ -228,4 +228,50 @@ describe('DavClient', () => {
         const binary = new DavClient({ baseUrl: 'https://dav.example.com/', fetch: fakeFetch(() => ({ status: 200, body: 'PNG' })).fetch });
         assert.ok(Buffer.isBuffer((await binary.get('/p', { binary: true })).body));
     });
+
+    it('stops reading an answer once it passes the limit', async () => {
+        const chunk = new Uint8Array(1024 * 1024);
+        const serve = (chunks: number) => {
+            const seen = { read: 0, cancelled: false };
+            const body = new ReadableStream({
+                pull(controller) {
+                    if (seen.read === chunks) {
+                        controller.close();
+                        return;
+                    }
+                    seen.read++;
+                    controller.enqueue(chunk);
+                },
+                cancel() {
+                    seen.cancelled = true;
+                }
+            });
+            const client = new DavClient({ baseUrl: 'https://dav.example.com/', fetch: async () => new Response(body, { status: 200 }) });
+            return { seen, client };
+        };
+        const endless = serve(Infinity);
+        await assert.rejects(endless.client.get('/x'), (err: DavError) => err.code === 'DavResponseTooLarge');
+        assert.equal(endless.seen.cancelled, true);
+        assert.ok(endless.seen.read <= 34, `${endless.seen.read} MB read`);
+
+        const full = serve(32);
+        const res = await full.client.get('/x', { binary: true });
+        assert.equal((res.body as Buffer).length, 32 * 1024 * 1024, 'an answer of exactly the limit is accepted');
+    });
+
+    it('keeps text whole that is split between chunks, and reads an answer without a body', async () => {
+        const bytes = Buffer.from('tere hommikust, \u00f5\u00e4\u00f6\u00fc \u{1f600}');
+        const body = new ReadableStream({
+            start(controller) {
+                for (const byte of bytes) {
+                    controller.enqueue(Uint8Array.of(byte));
+                }
+                controller.close();
+            }
+        });
+        const answers = [new Response(body, { status: 200 }), new Response(null, { status: 204 })];
+        const client = new DavClient({ baseUrl: 'https://dav.example.com/', fetch: async () => answers.shift() as Response });
+        assert.equal((await client.get('/x')).body, bytes.toString());
+        assert.equal((await client.request('DELETE', '/x')).body, '');
+    });
 });
