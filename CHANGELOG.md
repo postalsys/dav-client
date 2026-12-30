@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.6](https://github.com/postalsys/dav-client/compare/v1.0.5...v1.0.6) (2026-12-30)
+
+
+### Bug Fixes
+
+* stop reading a response once it passes the size limit ([590c564](https://github.com/postalsys/dav-client/commit/590c564773d7df500f88db0c93db5e8204d6bd83))
+
 ## [1.0.5](https://github.com/postalsys/dav-client/compare/v1.0.4...v1.0.5) (2026-12-25)
 
 
